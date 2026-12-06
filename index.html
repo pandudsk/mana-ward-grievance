@@ -4986,7 +4986,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
               }
             }
             currentUser = candidateUser;
-            finishLogin();
+            await finishLogin();
             return;
           } catch (authErr) {
             if (authErr && (authErr.code === 'auth/wrong-password' || authErr.code === 'auth/invalid-credential')) {
@@ -5035,10 +5035,17 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
         );
         if (seatFound) {
           if (typeof firebase !== 'undefined' && typeof firebase.auth === 'function' && firebase.apps.length) {
-            try { await firebase.auth().signInAnonymously(); } catch (_) {}
+            try {
+              const anonCred = await firebase.auth().signInAnonymously();
+              if (anonCred && anonCred.user && typeof anonCred.user.getIdToken === 'function') {
+                await anonCred.user.getIdToken();
+              }
+            } catch (anonErr) {
+              console.warn('Anonymous auth warning:', anonErr);
+            }
           }
           currentUser = { role: 'seat', ...seatFound };
-          finishLogin();
+          await finishLogin();
           return;
         }
 
@@ -5057,10 +5064,17 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
         });
         if (leaderFound) {
           if (typeof firebase !== 'undefined' && typeof firebase.auth === 'function' && firebase.apps.length) {
-            try { await firebase.auth().signInAnonymously(); } catch (_) {}
+            try {
+              const anonCred = await firebase.auth().signInAnonymously();
+              if (anonCred && anonCred.user && typeof anonCred.user.getIdToken === 'function') {
+                await anonCred.user.getIdToken();
+              }
+            } catch (anonErr) {
+              console.warn('Anonymous auth warning:', anonErr);
+            }
           }
           currentUser = { role: 'leader', ...leaderFound };
-          finishLogin();
+          await finishLogin();
           return;
         }
 
@@ -5513,12 +5527,12 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
       `;
     }
 
-    function finishLogin() {
+    async function finishLogin() {
       localStorage.setItem('mw_user', JSON.stringify(currentUser));
       closeModal('loginModal');
-      recordLoginActivity(currentUser);
+      await recordLoginActivity(currentUser);
       if (currentUser && currentUser.role === 'superadmin') {
-        registerAdminDeviceSession(true);
+        await registerAdminDeviceSession(true);
       }
       updateHeaderAuthState();
       switchView('dashboard');
@@ -7961,20 +7975,19 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
 
       if (isFirebaseLive && fbDb) {
         try {
+          await fbDb.collection('loginLogs').add(entry);
+        } catch (logErr) {
+          console.warn('loginLogs add failed:', logErr);
+        }
+        try {
           const inc = firebase.firestore.FieldValue.increment(1);
-          await Promise.all([
-            fbDb.collection('appAnalytics').doc('summary').set({
-              totalLogins: inc,
-              dailyLogins: { [todayKey]: inc },
-              updatedAt: Date.now()
-            }, { merge: true }),
-            fbDb.collection('loginLogs').add(entry)
-          ]);
-        } catch (err) {
-          console.warn('Login log write skipped:', err);
-          if (currentUser && currentUser.role === 'superadmin') {
-            showToast('⚠️ Login log sync issue: ' + (err && err.message ? err.message : 'Check Firestore rules'));
-          }
+          await fbDb.collection('appAnalytics').doc('summary').set({
+            totalLogins: inc,
+            dailyLogins: { [todayKey]: inc },
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (sumErr) {
+          console.warn('appAnalytics dailyLogins update failed:', sumErr);
         }
       }
     }
@@ -8116,10 +8129,11 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
       // Login Logs List
       const logBox = document.getElementById('analyticsLoginLogsList');
       if (logBox) {
-        if (!logs.length) {
+        const sortedLogs = [...logs].sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
+        if (!sortedLogs.length) {
           logBox.innerHTML = '<p style="font-size:0.83rem; color:var(--muted);">ఇంకా లాగిన్ రికార్డులు నమోదు కాలేదు. ఎవరైనా లాగిన్ అయిన వెంటనే ఇక్కడ కనిపిస్తారు.</p>';
         } else {
-          logBox.innerHTML = logs.slice(0, 40).map((lg) => {
+          logBox.innerHTML = sortedLogs.slice(0, 40).map((lg) => {
             const roleBadge = lg.role === 'superadmin' ? '👑 Super Admin' :
                               lg.role === 'leader' ? '📱 Local Leader' :
                               lg.role === 'seat' ? '🔑 Dept Officer' : '👤 User';
