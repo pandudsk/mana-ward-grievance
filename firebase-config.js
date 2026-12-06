@@ -3,7 +3,9 @@
 // Project: mana-ward-kanigiri (Pre-configured & Ready to Deploy)
 // =====================================================================
 
-window.MANA_WARD_FIREBASE = {
+const _mwScope = typeof window !== 'undefined' ? window : self;
+
+_mwScope.MANA_WARD_FIREBASE = {
   apiKey: "AIzaSyBcybe8kXi_DVJ2BIXLqdunR1X7bdBJWg8",
   authDomain: "mana-ward-kanigiri.firebaseapp.com",
   projectId: "mana-ward-kanigiri",
@@ -12,4 +14,4 @@ window.MANA_WARD_FIREBASE = {
   appId: "1:653050663419:web:6bed08b91d72dcb6d8bb5e"
 };
 
-window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yukCWtLuZuV2GGXibn4406C7jOmMJl49hpe89JUU";
+_mwScope.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yukCWtLuZuV2GGXibn4406C7jOmMJl49hpe89JUU";
