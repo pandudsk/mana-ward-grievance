@@ -2845,6 +2845,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
           createdAt: Date.now() - 3600000 * 5
         }
       ],
+      loginLogs: JSON.parse(localStorage.getItem('mw_login_logs') || 'null') || [],
       feedback: JSON.parse(localStorage.getItem('mw_feedback') || 'null') || [
         {
           id: 'FB-101',
@@ -3066,10 +3067,15 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
       fbDb.collection('loginLogs').orderBy('ts', 'desc').limit(60).onSnapshot((snap) => {
         const logs = [];
         snap.forEach((d) => logs.push({ id: d.id, ...d.data() }));
-        state.loginLogs = logs;
+        if (logs.length > 0 || !Array.isArray(state.loginLogs) || state.loginLogs.length === 0) {
+          state.loginLogs = logs;
+        }
         saveLocalState();
         if (currentUser && currentUser.role === 'superadmin') renderAnalyticsPanel();
-      }, () => {});
+      }, (err) => {
+        console.warn('loginLogs snapshot error:', err);
+        if (currentUser && currentUser.role === 'superadmin') renderAnalyticsPanel();
+      });
 
       recordAppViewershipVisit();
       setTimeout(() => trackActiveHighlightSlideView(false), 1200);
@@ -3117,6 +3123,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
         localStorage.setItem('mw_leaders', JSON.stringify(state.leaders));
         localStorage.setItem('mw_seats', JSON.stringify(state.seats));
         localStorage.setItem('mw_feedback', JSON.stringify(state.feedback));
+        try { localStorage.setItem('mw_login_logs', JSON.stringify(state.loginLogs || [])); } catch (lErr) {}
         try {
           localStorage.setItem('mw_complaints', JSON.stringify(state.complaints));
         } catch (qErr) {
@@ -7965,6 +7972,9 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
           ]);
         } catch (err) {
           console.warn('Login log write skipped:', err);
+          if (currentUser && currentUser.role === 'superadmin') {
+            showToast('⚠️ Login log sync issue: ' + (err && err.message ? err.message : 'Check Firestore rules'));
+          }
         }
       }
     }
