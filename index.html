@@ -4018,6 +4018,17 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
 
         if (isFirebaseLive && fbDb) {
           await fbDb.collection('complaints').doc(trackingId).set(record);
+          fetch('https://mana-ward-push.pandudsk.workers.dev', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              trackingId: trackingId,
+              ward: ward,
+              mandal: mandal,
+              category: cat.en || cat.te || '',
+              description: description
+            })
+          }).catch((e) => console.warn('Push worker error:', e));
         } else {
           state.complaints.unshift({ id: trackingId, ...record });
           saveLocalState();
@@ -5578,6 +5589,11 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
               await fbDb.collection('departmentSeats').doc(currentUser.id).set({
                 ...currentUser,
                 fcmTokens: firebase.firestore.FieldValue.arrayUnion(token)
+              }, { merge: true });
+            } else if (currentUser.role === 'superadmin') {
+              await fbDb.collection('settings').doc('superadmin').set({
+                fcmTokens: firebase.firestore.FieldValue.arrayUnion(token),
+                updatedAt: Date.now()
               }, { merge: true });
             }
             showToast('🔔 Mobile Push Notifications యాక్టివేట్ అయ్యాయి!');
