@@ -5943,7 +5943,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
       if ((tab === 'analytics' || tab === 'backup' || tab === 'security' || tab === 'chatbot') && (!currentUser || currentUser.role !== 'superadmin')) {
         tab = 'complaints';
       }
-      ['complaints', 'branding', 'locations', 'categories', 'leaders', 'seats', 'inbox', 'backup', 'security', 'chatbot'].forEach((t) => {
+      ['complaints', 'branding', 'locations', 'categories', 'leaders', 'seats', 'inbox', 'analytics', 'backup', 'security', 'chatbot'].forEach((t) => {
         const el = document.getElementById('adminTab_' + t);
         if (el) el.classList.toggle('hidden', t !== tab);
       });
