@@ -5081,7 +5081,9 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
         if (!isFirebaseLive) {
           showToast('⚠️ ఇంటర్నెట్ / Firebase Cloud కనెక్ట్ కాలేదు. దయచేసి నెట్ చెక్ చేసి మళ్లీ ప్రయత్నించండి.');
         } else {
-          showToast('❌ తప్పు ID / Mobile లేదా Password / Leader ID');
+          showToast(currentLang === 'te'
+            ? '❌ తప్పు Email / ID / Mobile లేదా Password! దయచేసి సరిచూసి మళ్లీ ప్రయత్నించండి.'
+            : '❌ Invalid Email / ID / Mobile or Password! Please check and try again.');
         }
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = origTxt; }
