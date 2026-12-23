@@ -1410,7 +1410,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
       <p class="mw-splash-sub-te">ప్రజా ఫిర్యాదుల పరిష్కార &amp; వార్డుల నిర్వహణ వేదిక</p>
       <div class="mw-splash-loader"><div class="mw-splash-loader-bar"></div></div>
     </div>
-    <div class="mw-splash-footer">Powered by Dintakurthi's Finsol</div>
+    <div class="mw-splash-footer">Powered by Dintakurthi's Techsol</div>
   </div>
   <script>
     setTimeout(function () {
@@ -2158,7 +2158,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
         👁️ <span id="pubTotalViewsLabel">మొత్తం వ్యూస్:</span> <span id="pubTotalViewsCount">0</span> &nbsp;•&nbsp; <span id="pubTodayViewsLabel">ఈరోజు:</span> <span id="pubTodayViewsCount">0</span>
       </span>
     </div>
-    <div>© 2026 <span data-i18n="footer_brand">మన వార్డ్</span> — Powered by Dintakurthi's Finsol</div>
+    <div>© 2026 <span data-i18n="footer_brand">మన వార్డ్</span> — Powered by Dintakurthi's Techsol</div>
   </footer>
 
   <!-- FLOATING HYBRID CHATBOT WIDGET -->
@@ -4958,7 +4958,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
               uid,
               email: cred.user.email || emailToUse,
               role,
-              name: (roleDoc && roleDoc.name) || (role === 'superadmin' ? "Super Admin — Dintakurthi's Finsol" : (cred.user.email || rawId)),
+              name: (roleDoc && roleDoc.name) || (role === 'superadmin' ? "Super Admin — Dintakurthi's Techsol" : (cred.user.email || rawId)),
               id: (roleDoc && roleDoc.id) || rawId,
               mandal: (roleDoc && roleDoc.mandal) || 'ALL',
               town: (roleDoc && roleDoc.town) || 'ALL',
@@ -7585,7 +7585,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
     async function askGeminiForChat(userText, apiKey) {
       const cats = (state.categories || []).map((c) => `${c.te} (${c.en})`).join(', ');
       const targetLang = mwChatLang === 'en' ? 'English' : 'Telugu';
-      const sysPrompt = `You are "Mana Ward Assistant" for Kanigiri Constituency Public Grievance & Ward Management Portal (powered by Dintakurthi's Finsol). Reply politely, concisely, and helpfully in ${targetLang}. Available grievance departments: ${cats}. Guide citizens on filing grievances or checking status with their Complaint ID (format MW-YYYY-XXXX) or 10-digit mobile number. Keep answers under 4 short lines.`;
+      const sysPrompt = `You are "Mana Ward Assistant" for Kanigiri Constituency Public Grievance & Ward Management Portal (powered by Dintakurthi's Techsol). Reply politely, concisely, and helpfully in ${targetLang}. Available grievance departments: ${cats}. Guide citizens on filing grievances or checking status with their Complaint ID (format MW-YYYY-XXXX) or 10-digit mobile number. Keep answers under 4 short lines.`;
 
       const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
       const res = await fetch(url, {
