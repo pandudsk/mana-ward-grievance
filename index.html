@@ -3403,17 +3403,23 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
     }
 
     let splashDismissed = false;
-    function syncSplashBranding() {}
-    function dismissSplashScreen() {
-      if (splashDismissed) return;
-      splashDismissed = true;
-      const el = document.getElementById('splashScreen');
-      if (!el) return;
-      el.classList.add('splash-hide');
-      setTimeout(() => {
-        if (el && el.parentNode) el.parentNode.removeChild(el);
-      }, 380);
-    }
+const splashShownAt = Date.now();
+function syncSplashBranding() {}
+function dismissSplashScreen() {
+  if (splashDismissed) return;
+  const elapsed = Date.now() - splashShownAt;
+  if (elapsed < 3000) {
+    setTimeout(dismissSplashScreen, 3000 - elapsed);
+    return;
+  }
+  splashDismissed = true;
+  const el = document.getElementById('splashScreen');
+  if (!el) return;
+  el.classList.add('splash-hide');
+  setTimeout(() => {
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }, 600);
+}
 
     function renderBranding() {
       const b = state.branding || {};
