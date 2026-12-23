@@ -1121,106 +1121,77 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
 
     /* Splash Screen — Clean HTML/CSS (100% Error-Free Telugu Typography) */
     #splashScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      width: 100vw;
-      height: 100vh;
-      padding: 44px 24px 36px;
-      background: radial-gradient(circle at 50% 28%, #dc2626 0%, #991b1b 55%, #5c0d0d 100%);
-      color: #ffffff;
-      text-align: center;
-      font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', system-ui, sans-serif;
-      overflow: hidden;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-    }
-    #splashScreen.splash-hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .mw-splash-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      max-width: 360px;
-      margin: auto 0;
-    }
-    .mw-splash-crest {
-      width: 112px;
-      height: 112px;
-      border-radius: 28px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(250, 204, 21, 0.14));
-      border: 2px solid rgba(250, 204, 21, 0.65);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(250, 204, 21, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-    .mw-splash-badge {
-      display: inline-block;
-      background: rgba(250, 204, 21, 0.18);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      color: #fef08a;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 4px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .mw-splash-title-te {
-      font-size: 2.35rem;
-      font-weight: 800;
-      line-height: 1.25;
-      color: #ffffff;
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.32);
-      margin: 0 0 4px;
-    }
-    .mw-splash-title-en {
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      color: #facc15;
-      margin: 0 0 14px;
-    }
-    .mw-splash-sub-te {
-      font-size: 0.98rem;
-      font-weight: 600;
-      line-height: 1.55;
-      color: #fef3c7;
-      margin: 0 0 22px;
-    }
-    .mw-splash-loader {
-      width: 160px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      overflow: hidden;
-    }
-    .mw-splash-loader-bar {
-      width: 55%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #facc15, #fde047, #ffffff);
-      animation: mwSplashSlide 1.1s infinite ease-in-out;
-    }
-    @keyframes mwSplashSlide {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(220%); }
-    }
-    .mw-splash-footer {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
-      letter-spacing: 0.03em;
-    }
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0b1526;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(245, 158, 11, 0.14), rgba(11, 21, 38, 0.94) 68%),
+    url('/icons/splash.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  overflow: hidden;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+#splashScreen.splash-hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mw-splash-bar-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  width: min(76vw, 310px);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  pointer-events: none;
+}
+.mw-splash-bar-fill {
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #fde047);
+  animation: mwSplashLoad 1.4s ease-in-out infinite;
+}
+.mw-splash-footer-note {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  pointer-events: none;
+}
+@keyframes mwSplashLoad {
+  0%   { transform: translateX(-110%); }
+  50%  { transform: translateX(110%); }
+  100% { transform: translateX(240%); }
+}
+@media (min-width: 768px) {
+  #splashScreen {
+    background-size: contain;
+  }
+  .mw-splash-bar-wrap {
+    bottom: 96px;
+    width: min(46vw, 380px);
+  }
+}
+@media (min-width: 1280px) {
+  .mw-splash-bar-wrap {
+    bottom: 72px;
+    width: min(30vw, 360px);
+  }
+}
 
     /* =========================================================================
        FLOATING HYBRID SMART CHATBOT (BUILT-IN STATUS/FAQ + OPTIONAL GEMINI AI)
@@ -1384,33 +1355,10 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
 <body>
   <!-- SPLASH SCREEN -->
   <div id="splashScreen" aria-hidden="true">
-    <div style="height:8px;"></div>
-    <div class="mw-splash-center">
-      <div class="mw-splash-crest">
-        <svg width="70" height="70" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="mwCrestGold" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FEF08A"/>
-              <stop offset="50%" stop-color="#FACC15"/>
-              <stop offset="100%" stop-color="#D97706"/>
-            </linearGradient>
-          </defs>
-          <!-- Civic Shield -->
-          <path d="M32 5L52 13V30C52 43.2 43.4 54.6 32 59C20.6 54.6 12 43.2 12 30V13L32 5Z" fill="url(#mwCrestGold)" fill-opacity="0.18" stroke="url(#mwCrestGold)" stroke-width="3"/>
-          <!-- Community Rooftops -->
-          <path d="M21 32L32 22L43 32" stroke="#FEF08A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M25 30V40H39V30" stroke="#FEF08A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Resolution Checkmark -->
-          <path d="M27.5 35.5L31 39L37.5 31.5" stroke="#FACC15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="mw-splash-badge">కనిగిరి నియోజకవర్గం</div>
-      <h1 class="mw-splash-title-te">మన వార్డు</h1>
-      <div class="mw-splash-title-en">MANA WARD</div>
-      <p class="mw-splash-sub-te">ప్రజా ఫిర్యాదుల పరిష్కార &amp; వార్డుల నిర్వహణ వేదిక</p>
-      <div class="mw-splash-loader"><div class="mw-splash-loader-bar"></div></div>
-    </div>
-    <div class="mw-splash-footer">Powered by Dintakurthi's Techsol</div>
+      <div class="mw-splash-bar-wrap">
+    <div class="mw-splash-bar-fill"></div>
+  </div>
+  <div class="mw-splash-footer-note">Powered by Dintakurthi's Techsol</div>
   </div>
   <script>
     setTimeout(function () {
