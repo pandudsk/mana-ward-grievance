@@ -1,8 +1,8 @@
 {
-  "name": "Mana Ward — Dintakurthi's Finsol",
+  "name": "Mana Ward — Dintakurthi's Techsol",
   "short_name": "Mana Ward",
-  "description": "Kanigiri Constituency Public Grievance & Ward Management Portal by Dintakurthi's Finsol",
-  "start_url": "/index.html?v=48",
+  "description": "Kanigiri Constituency Public Grievance & Ward Management Portal by Dintakurthi's Techsol",
+  "start_url": "/index.html?v=50",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
