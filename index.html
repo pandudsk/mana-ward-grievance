@@ -1375,13 +1375,13 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
     <div class="header-inner">
       <div class="header-top">
         <div class="brand-wrap">
-          <div class="logo-box" id="headerLogoBox" onclick="onHeaderLogoClick()" title="Mana Ward Logo">
+          <div class="logo-box" id="headerLogoBox" onclick="onHeaderLogoClick()" title="Praja Darbar Logo">
             <img id="headerLogoImg" src="/icons/icon-192.png" alt="Mana Ward" />
           </div>
-          <div class="brand-title" id="appBrandName">మన వార్డ్</div>
+          <div class="brand-title" id="appBrandName">ప్రజా దర్బార్</div>
         </div>
         <div class="header-right">
-          <button class="icon-circle-btn hidden" id="pwaInstallBtn" onclick="triggerPwaInstall()" title="Install Mana Ward App">📲</button>
+          <button class="icon-circle-btn hidden" id="pwaInstallBtn" onclick="triggerPwaInstall()" title="Install Praja Darbar App">📲</button>
           <div class="lang-toggle">
             <button class="lang-btn active" id="btnLangTe" onclick="setLang('te')">తెలుగు</button>
             <button class="lang-btn" id="btnLangEn" onclick="setLang('en')">English</button>
@@ -1939,7 +1939,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
       <div id="adminTab_backup" class="card hidden">
         <div class="section-title">💾 బ్యాకప్ & రీస్టోర్ (Super Admin Only)</div>
         <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
-          పూర్తి యాప్ డేటా (Locations, Categories, Leaders, Seats, Branding, Feedback, Complaints) ను <b>MANA WARD APP / Backup</b> ఫోల్డర్‌లో JSON ఫైల్‌గా సేవ్ చేయండి లేదా తిరిగి రీస్టోర్ చేయండి.
+          పూర్తి యాప్ డేటా (Locations, Categories, Leaders, Seats, Branding, Feedback, Complaints) ను <b>PRAJA DARBAR APP / Backup</b> ఫోల్డర్‌లో JSON ఫైల్‌గా సేవ్ చేయండి లేదా తిరిగి రీస్టోర్ చేయండి.
         </p>
         <div class="btn-row" style="margin-top:0;">
           <button type="button" class="btn btn-primary btn-sm" onclick="exportAppSettingsJson()">💾 Backup Data (JSON)</button>
@@ -1972,7 +1972,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
 
       <!-- Panel: Hybrid Smart Chatbot & Gemini AI Settings (Super Admin Only) -->
       <div id="adminTab_chatbot" class="card hidden">
-        <div class="section-title">🤖 మన వార్డ్ స్మార్ట్ చాట్‌బాట్ & Gemini AI సెట్టింగ్స్</div>
+        <div class="section-title">🤖 ప్రజా దర్బార్ స్మార్ట్ చాట్‌బాట్ & Gemini AI సెట్టింగ్స్</div>
         <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
           ఈ చాట్‌బాట్ <b>100% ఉచితంగా</b> ప్రజల Complaint ID / మొబైల్ స్టేటస్ చెక్ చేయడానికి మరియు తరచుగా అడిగే ప్రశ్నలకు సమాధానం ఇవ్వడానికి పనిచేస్తుంది. అదనంగా మీ ఉచిత <b>Google Gemini API Key</b> ఇస్తే ఏ ప్రశ్నకైనా AI సమాధానం ఇస్తుంది.
         </p>
@@ -2106,11 +2106,11 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
         👁️ <span id="pubTotalViewsLabel">మొత్తం వ్యూస్:</span> <span id="pubTotalViewsCount">0</span> &nbsp;•&nbsp; <span id="pubTodayViewsLabel">ఈరోజు:</span> <span id="pubTodayViewsCount">0</span>
       </span>
     </div>
-    <div>© 2026 <span data-i18n="footer_brand">మన వార్డ్</span> — Powered by Dintakurthi's Techsol</div>
+    <div>© 2026 <span data-i18n="footer_brand">ప్రజా దర్బార్</span> — Powered by Dintakurthi's Techsol</div>
   </footer>
 
   <!-- FLOATING HYBRID CHATBOT WIDGET -->
-  <button type="button" id="mwChatFab" class="mw-chat-fab" onclick="toggleMwChatbot()" aria-label="Mana Ward AI Robot Assistant" title="మన వార్డ్ AI సహాయకుడు (Chat Assistant)" style="background:transparent; border:none; box-shadow:0 8px 22px rgba(37, 99, 235, 0.35); padding:0; width:64px; height:64px;">
+  <button type="button" id="mwChatFab" class="mw-chat-fab" onclick="toggleMwChatbot()" aria-label="Praja Darbar AI Robot Assistant" title="ప్రజా దర్బార్ AI సహాయకుడు (Chat Assistant)" style="background:transparent; border:none; box-shadow:0 8px 22px rgba(37, 99, 235, 0.35); padding:0; width:64px; height:64px;">
     <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="mwRobotBubbleGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
@@ -2138,7 +2138,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
     <span class="mw-chat-fab-badge">AI</span>
   </button>
 
-  <div id="mwChatWindow" class="mw-chat-window hidden" role="dialog" aria-label="Mana Ward Assistant">
+  <div id="mwChatWindow" class="mw-chat-window hidden" role="dialog" aria-label="Praja Darbar Assistant">
     <div class="mw-chat-header">
       <div style="display:flex; align-items:center; gap:9px;">
         <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#FF9900,#2563EB); border:1.5px solid #fff; display:flex; align-items:center; justify-content:center;">
@@ -2154,7 +2154,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
           </svg>
         </div>
         <div>
-          <div id="mwChatTitle" style="font-weight:800; font-size:0.92rem;">మన వార్డ్ సహాయకుడు</div>
+          <div id="mwChatTitle" style="font-weight:800; font-size:0.92rem;">ప్రజా దర్బార్ సహాయకుడు</div>
           <div id="mwChatSub" style="font-size:0.72rem; opacity:0.9;">🟢 24/7 Live Status &amp; Help Assistant</div>
         </div>
       </div>
@@ -2206,7 +2206,7 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
         <div id="loginStepTotp" class="hidden">
           <div style="font-weight:800; font-size:0.92rem; color:#166534; margin-bottom:6px;">🛡️ Google Authenticator 2-Step Verification</div>
           <p style="font-size:0.82rem; color:#374151; margin-bottom:10px; line-height:1.45;">
-            మీ ఫోన్‌లోని <b>Google Authenticator</b> యాప్ ఓపెన్ చేసి, <b>Mana Ward</b> కింద కనిపిస్తున్న <b>6-అంకెల కోడ్</b> (లేదా 8-అంకెల Backup Code) నమోదు చేయండి:
+            మీ ఫోన్‌లోని <b>Google Authenticator</b> యాప్ ఓపెన్ చేసి, <b>Praja Darbar</b> కింద కనిపిస్తున్న <b>6-అంకెల కోడ్</b> (లేదా 8-అంకెల Backup Code) నమోదు చేయండి:
           </p>
           <input type="text" id="loginTotpCode" inputmode="numeric" maxlength="10" autocomplete="one-time-code" placeholder="6-అంకెల కోడ్ (ఉదా: 123456)" style="text-align:center; font-size:1.25rem; font-weight:800; letter-spacing:4px; margin-bottom:10px;" onkeydown="if(event.key==='Enter') verifyLoginTotp()" />
           <div class="btn-row" style="margin-top:0;">
@@ -2419,8 +2419,8 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
 
     const I18N = {
       te: {
-        brand: 'మన వార్డ్',
-        footer_brand: 'మన వార్డ్',
+        brand: 'ప్రజా దర్బార్',
+        footer_brand: 'ప్రజా దర్బార్',
         nav_submit: 'ఫిర్యాదు నమోదు',
         nav_track: 'స్థితి & ప్రజా వేదిక',
         nav_feedback: 'ఫీడ్‌బ్యాక్ & సలహాలు',
@@ -2479,8 +2479,8 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
         sa_scope: 'పూర్తి నియోజకవర్గం & సెట్టింగ్స్ (Full Control)'
       },
       en: {
-        brand: 'Mana Ward',
-        footer_brand: 'Mana Ward',
+        brand: 'Praja Darbar',
+        footer_brand: 'Praja Darbar',
         nav_submit: 'Submit Grievance',
         nav_track: 'Track & Forum',
         nav_feedback: 'Feedback & Ideas',
@@ -2702,8 +2702,8 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
         id: 'hl_1',
         tagTe: '📢 ముఖ్య ప్రకటన',
         tagEn: '📢 Announcement',
-        titleTe: 'మన వార్డ్ — మీ సమస్య, మా బాధ్యత!',
-        titleEn: 'Mana Ward — Direct Ward-Level Grievance Redressal',
+        titleTe: 'ప్రజా దర్బార్ — మీ సమస్య, మా బాధ్యత!',
+        titleEn: 'Praja Darbar — Direct Ward-Level Grievance Redressal',
         matterTe: 'కనిగిరి నియోజకవర్గ ప్రజలు తమ వార్డు/గ్రామ సమస్యలను ఫోటో లేదా వాయిస్ ద్వారా నమోదు చేయవచ్చు. సంబంధిత వార్డు నాయకుడికి తక్షణమే అలర్ట్ చేరుతుంది.',
         matterEn: 'Citizens of Kanigiri constituency can report local issues via text, voice or live camera photo. Alerts route instantly to your local ward leader.',
         img: '',
@@ -2737,8 +2737,8 @@ window.MANA_WARD_VAPID_KEY = "BMyg8VjQC0xBCZU5gQr0GjrFNY6aMEH5rHt0kANLPdKIeR0yuk
       logoUrl: '/icons/icon-192.png',
       highlightEnabled: true,
       highlightImg: '',
-      highlightTitleTe: 'మన వార్డ్ — మీ సమస్య, మా బాధ్యత!',
-      highlightTitleEn: 'Mana Ward — Direct Ward-Level Grievance Redressal',
+      highlightTitleTe: 'ప్రజా దర్బార్ — మీ సమస్య, మా బాధ్యత!',
+      highlightTitleEn: 'Praja Darbar — Direct Ward-Level Grievance Redressal',
       highlightMatterTe: 'కనిగిరి నియోజకవర్గ ప్రజలు తమ వార్డు/గ్రామ సమస్యలను ఫోటో లేదా వాయిస్ ద్వారా నమోదు చేయవచ్చు. సంబంధిత వార్డు నాయకుడికి తక్షణమే అలర్ట్ చేరుతుంది.',
       highlightMatterEn: 'Citizens of Kanigiri constituency can report local issues via text, voice or live camera photo. Alerts route instantly to your local ward leader.',
       highlights: structuredClone(DEFAULT_HIGHLIGHTS)
@@ -4177,7 +4177,7 @@ function dismissSplashScreen() {
     <button class="btn-print" onclick="window.print()">💾 Save as PDF / Print</button>
   </div>
   <div class="hdr">
-    <h1>మన వార్డ్ (Mana Ward) — Grievance Case Report</h1>
+    <h1>ప్రజా దర్బార్ (Praja Darbar) — Grievance Case Report</h1>
     <p>Kanigiri Constituency Public Grievance Portal • Generated: ${escapeHtml(formatReportDate(Date.now()))}</p>
   </div>
   ${bodyHtml}
@@ -4270,7 +4270,7 @@ function dismissSplashScreen() {
 <body>
   <div class="print-bar"><button class="print-btn" onclick="window.print()">💾 Save as PDF / Print</button></div>
   <div class="hdr">
-    <h1>MANA WARD APP — Grievance Case Record</h1>
+    <h1>PRAJA DARBAR APP — Grievance Case Record</h1>
     <p>Folder: ${escapeHtml(getComplaintFolderSegments(c).join(' / '))}</p>
   </div>
   ${buildSingleCaseReportHtml(c)}
@@ -4303,7 +4303,7 @@ function dismissSplashScreen() {
 
     function buildFallbackSimplePdfBytes(casesList, reportTitle) {
       const escPdf = (s) => asciiSafe(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-      const rawLines = [reportTitle || 'MANA WARD APP - Grievance Report', 'Generated: ' + formatReportDate(Date.now()), '----------------------------------------'];
+      const rawLines = [reportTitle || 'PRAJA DARBAR APP - Grievance Report', 'Generated: ' + formatReportDate(Date.now()), '----------------------------------------'];
       for (const c of casesList) {
         rawLines.push(c.trackingId + ' | Status: ' + (c.status || 'Pending'));
         rawLines.push('Folder: ' + getComplaintFolderSegments(c).join(' / '));
@@ -4326,7 +4326,7 @@ function dismissSplashScreen() {
       for (let i = 0; i < wrapped.length; i += linesPerPage) {
         pages.push(wrapped.slice(i, i + linesPerPage));
       }
-      if (!pages.length) pages.push(['MANA WARD APP']);
+      if (!pages.length) pages.push(['PRAJA DARBAR APP']);
 
       // Build valid PDF 1.4 object stream
       const objects = [];
@@ -4393,7 +4393,7 @@ function dismissSplashScreen() {
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(13);
-      doc.text(asciiSafe(reportTitle || 'MANA WARD APP - Grievance Report'), margin + 12, y + 20);
+      doc.text(asciiSafe(reportTitle || 'PRAJA DARBAR APP - Grievance Report'), margin + 12, y + 20);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.text(asciiSafe('Generated: ' + formatReportDate(Date.now()) + ' | Total Cases: ' + casesList.length), margin + 12, y + 36);
@@ -4546,7 +4546,7 @@ function dismissSplashScreen() {
             }
           }
 
-          showToast(`✅ "MANA WARD APP" ఫోల్డర్‌లో ${list.length} ఫిర్యాదుల PDFలు సేవ్ అయ్యాయి!`);
+          showToast(`✅ "PRAJA DARBAR APP" ఫోల్డర్‌లో ${list.length} ఫిర్యాదుల PDFలు సేవ్ అయ్యాయి!`);
           return;
         } catch (dirErr) {
           if (dirErr && dirErr.name === 'AbortError') return;
@@ -4561,12 +4561,12 @@ function dismissSplashScreen() {
       const zip = new JSZip();
       const dateFolderGroups = {};
       for (const c of list) {
-        const segments = getComplaintFolderSegments(c); // ['MANA WARD APP', Const, Mandal, Town, Ward, YYYY-MM-DD]
+        const segments = getComplaintFolderSegments(c); // ['PRAJA DARBAR APP', Const, Mandal, Town, Ward, YYYY-MM-DD]
         const folderPath = segments.join('/');
         if (!dateFolderGroups[folderPath]) dateFolderGroups[folderPath] = { segments, cases: [] };
         dateFolderGroups[folderPath].cases.push(c);
 
-        const singlePdfBytes = createComplaintPdfUint8Array([c], `MANA WARD APP - ${c.trackingId}`);
+        const singlePdfBytes = createComplaintPdfUint8Array([c], `PRAJA DARBAR APP - ${c.trackingId}`);
         if (singlePdfBytes) {
           zip.file(`${folderPath}/${c.trackingId}_${c.status}.pdf`, singlePdfBytes);
         }
@@ -4600,12 +4600,12 @@ function dismissSplashScreen() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `MANA_WARD_APP_${getDateFolderKey(Date.now()).sortKey}.zip`;
+      a.download = `PRAJA_DARBAR_APP_${getDateFolderKey(Date.now()).sortKey}.zip`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      showToast(`📦 MANA WARD APP ఫోల్డర్ (${list.length} ఫిర్యాదులు) డౌన్‌లోడ్ అయింది!`);
+      showToast(`📦 PRAJA DARBAR APP ఫోల్డర్ (${list.length} ఫిర్యాదులు) డౌన్‌లోడ్ అయింది!`);
     }
 
     function downloadSingleComplaintPdf(trackingId) {
@@ -5587,7 +5587,7 @@ function dismissSplashScreen() {
         }
       }
 
-      new Notification('మన వార్డ్ — Push Alerts Active!', {
+      new Notification('ప్రజా దర్బార్ — Push Alerts Active!', {
         body: 'మీ వార్డులో కొత్త ఫిర్యాదు రాగానే ఇక్కడ నోటిఫికేషన్ వస్తుంది.',
         icon: '/icons/icon-192.png'
       });
@@ -7156,10 +7156,10 @@ function dismissSplashScreen() {
     async function exportAppSettingsJson() {
       const d = new Date();
       const stamp = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-      const fileName = `MANA_WARD_APP_BACKUP_${stamp}.json`;
+      const fileName = `PRAJA_DARBAR_APP_BACKUP_${stamp}.json`;
       const payload = {
-        app: 'MANA WARD APP',
-        folderPath: `MANA WARD APP/Backup/${fileName}`,
+        app: 'PRAJA DARBAR APP',
+        folderPath: `PRAJA DARBAR APP/Backup/${fileName}`,
         exportedAt: new Date().toISOString(),
         data: {
           locations: state.locations,
@@ -7173,37 +7173,37 @@ function dismissSplashScreen() {
       };
       const jsonText = JSON.stringify(payload, null, 2);
 
-      // 1. If browser supports showDirectoryPicker (Chrome/Edge), allow picking MANA WARD APP folder and write straight into MANA WARD APP/Backup/
+      // 1. If browser supports showDirectoryPicker (Chrome/Edge), allow picking PRAJA DARBAR APP folder and write straight into MANA WARD APP/Backup/
       if (window.showDirectoryPicker) {
         try {
           const pickedHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
           let targetRoot = pickedHandle;
-          if (pickedHandle.name !== 'MANA WARD APP') {
-            targetRoot = await pickedHandle.getDirectoryHandle('MANA WARD APP', { create: true });
+          if (pickedHandle.name !== 'PRAJA DARBAR APP') {
+            targetRoot = await pickedHandle.getDirectoryHandle('PRAJA DARBAR APP', { create: true });
           }
           const backupDir = await targetRoot.getDirectoryHandle('Backup', { create: true });
           const fileHandle = await backupDir.getFileHandle(fileName, { create: true });
           const writable = await fileHandle.createWritable();
           await writable.write(jsonText);
           await writable.close();
-          showToast(`💾 MANA WARD APP/Backup/${fileName} లో సేవ్ అయింది!`);
+          showToast(`💾 PRAJA DARBAR APP/Backup/${fileName} లో సేవ్ అయింది!`);
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') return;
         }
       }
 
-      // 2. Mobile / Share Sheet fallback: share file so user can save directly into MANA WARD APP -> Backup folder in Files
+      // 2. Mobile / Share Sheet fallback: share file so user can save directly into PRAJA DARBAR APP -> Backup folder in Files
       const blob = new Blob([jsonText], { type: 'application/json' });
       try {
         const fileObj = new File([blob], fileName, { type: 'application/json' });
         if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
           await navigator.share({
             title: fileName,
-            text: 'Save inside MANA WARD APP / Backup folder',
+            text: 'Save inside PRAJA DARBAR APP / Backup folder',
             files: [fileObj]
           });
-          showToast(`💾 MANA WARD APP/Backup/${fileName} సిద్ధమైంది!`);
+          showToast(`💾 PRAJA DARBAR APP/Backup/${fileName} సిద్ధమైంది!`);
           return;
         }
       } catch (shareErr) {
@@ -7219,7 +7219,7 @@ function dismissSplashScreen() {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 3000);
-      showToast(`💾 ${fileName} డౌన్‌లోడ్ అయింది — MANA WARD APP/Backup లో సేవ్ చేయండి`);
+      showToast(`💾 ${fileName} డౌన్‌లోడ్ అయింది — PRAJA DARBAR APP/Backup లో సేవ్ చేయండి`);
     }
 
     async function importAppSettingsJson(ev) {
@@ -7261,9 +7261,9 @@ function dismissSplashScreen() {
     // =========================================================================
     const DEFAULT_CHATBOT_CFG = {
       enabled: true,
-      name: 'మన వార్డ్ సహాయకుడు (Mana Ward Assistant)',
-      welcomeTe: 'నమస్కారం! 🙏 నేను మన వార్డ్ సహాయకుడిని.\n• కొత్త ఫిర్యాదు నమోదు వివరాలు\n• మీ Complaint ID (ఉదా: MW-2026-1001) లేదా 10-అంకెల మొబైల్ నంబర్ పంపితే లైవ్ స్టేటస్ తెలుసుకోవచ్చు!',
-      welcomeEn: 'Namaste! 🙏 I am the Mana Ward Assistant.\n• Ask how to file a grievance\n• Type your Complaint ID (e.g., MW-2026-1001) or 10-digit Mobile Number to check live status!',
+      name: 'ప్రజా దర్బార్ సహాయకుడిని (Praja Darbar Assistant)',
+      welcomeTe: 'నమస్కారం! 🙏 నేను ప్రజా దర్బార్ సహాయకుడిని.\n• కొత్త ఫిర్యాదు నమోదు వివరాలు\n• మీ Complaint ID (ఉదా: MW-2026-1001) లేదా 10-అంకెల మొబైల్ నంబర్ పంపితే లైవ్ స్టేటస్ తెలుసుకోవచ్చు!',
+      welcomeEn: 'Namaste! 🙏 I am the Praja  Darbar Assistant.\n• Ask how to file a grievance\n• Type your Complaint ID (e.g., MW-2026-1001) or 10-digit Mobile Number to check live status!',
       geminiApiKey: '',
       faqs: [
         {
@@ -7344,7 +7344,7 @@ function dismissSplashScreen() {
       if (box) {
         const notice = lang === 'en'
           ? '🌐 Language switched to English. Ask your question or enter Complaint ID / Mobile!'
-          : '🌐 భాష తెలుగులోకి మార్చబడింది. మీ ప్రశ్న లేదా Complaint ID / మొబైల్ నంబర్ పంపండి!';
+          : '🌐 భాష తెలుగులోకి మార్చబడింది. మీ ప్రశ్న లేదా కంప్లయింట్ ఐడి / మొబైల్ నంబర్ పంపండి!';
         appendMwChatBubble(notice, 'bot');
       }
     }
